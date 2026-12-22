@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GTM.IQ: Windows cockpit for marketing agencies</title>
+<meta name="description" content="Check client websites, compare ad spend with sales and export white-label PDFs locally on Windows, with no server costs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GTM.IQ: Windows cockpit for marketing agencies">
+<meta property="og:description" content="Evidence-based site audits, Opportunity Radar, Ads report and white-label PDFs in one Windows MSIX package.">
+<meta property="og:image" content="https://gtmiq.net/share-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/brand/Logo_GTM.IQ.png" type="image/png">
+<meta name="theme-color" content="#f5f8ff">
+<link rel="canonical" href="https://gtmiq.net/en/">
+<!-- lingue:head -->
+<link rel="alternate" hreflang="it" href="https://gtmiq.net/">
+<link rel="alternate" hreflang="en" href="https://gtmiq.net/en/">
+<link rel="alternate" hreflang="es" href="https://gtmiq.net/es/">
+<link rel="alternate" hreflang="x-default" href="https://gtmiq.net/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://gtmiq.net/en/">
+<!-- /lingue:head -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d5b9904d-fb03-4738-8afd-e885b071334b"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<link rel="stylesheet" href="../assets/lang.css">
+<style>
+:root {
+  --p-bg: #f5f8ff; --p-surface: #e9f0fb; --p-ink: #051a3b; --p-muted: #405472;
+  --p-accent: #004ba7; --p-accent-ink: #f5f8ff; --p-action: #004ba7; --p-action-ink: #f5f8ff;
+  --p-inv-bg: #051a3b; --p-inv-surface: #132848; --p-inv-ink: #f5f8ff; --p-inv-muted: #919db1;
+  --p-inv-accent: #f5f8ff; --p-inv-accent-ink: #051a3b; --p-inv-action: #f5f8ff; --p-inv-action-ink: #051a3b;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="../assets/ui/base.css">
+<link rel="stylesheet" href="../assets/ui/window/fragment.css">
+<link rel="stylesheet" href="../assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="../assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="../assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="../assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="../assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/letters-assemble/moment.js">
+<style>
+  .example-note { margin-block-start: 16px; }
+  .nav__logo img { height: 26px; width: auto; display: block; }
+  @media (max-width: 639px) { .nav__logo img { height: 22px; } }
+  @media (max-width: 359px) {
+    .nav__logo img { height: 18px; }
+    .nav:not(.is-open) .nav__actions .btn { padding-inline: 10px; font-size: 13px; }
+  }
+  .hero--split .hero__media img { object-position: 50% 0%; }
+  .app.ui { --u-muted: #405472; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane > .ui-doc { width: 100%; padding-right: 224px; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane > .ui-doc > .ui-doc__page { border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane > .ui-doc > .ui-doc__note { right: 16px; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+    .app > .app__pane > .ui-doc { padding-right: 212px; }
+  }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); margin-top: var(--s-5); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+    .app > .app__pane > .ui-doc { padding-right: 0; }
+    .app > .app__pane > .ui-doc > .ui-doc__page { padding: 20px 20px 12px; }
+    .app > .app__pane > .ui-doc > .ui-doc__note { position: static; width: auto; margin: 12px 20px 20px; }
+  }
+  #funzioni .panel { --p-h: 320px; }
+  @media (min-width: 720px) and (max-width: 1023px) {
+    #funzioni.g2 { --h: 1; }
+    #funzioni.g2 > .wrap { display: flex; flex-direction: column; gap: var(--s-5); }
+    #funzioni .section-head { margin-bottom: var(--s-4); }
+    #funzioni .panel { --p-h: 236px; }
+  }
+  @media (max-width: 719px) {
+    #funzioni .panel { --p-h: 172px; }
+  }
+  @media (max-width: 639px) {
+    #funzioni .section-head { margin-bottom: var(--s-4); }
+    #funzioni .card.card--open > .panel { margin-top: var(--s-3); }
+    #funzioni .panel { --p-h: 168px; }
+    #funzioni .stage { --fade-h: 28px; }
+  }
+  #sicurezza .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+  #prezzi .grid { align-items: stretch; }
+  #prezzi .card--plan { justify-content: flex-start; }
+  #prezzi .plan__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; }
+  #prezzi .plan__head h3 { font-family: var(--font-text); font-weight: 500; font-size: var(--t-card); line-height: 1.3; letter-spacing: -0.01em; }
+  #prezzi .card--plan .price { margin-top: var(--s-2); }
+  #prezzi .card--plan .price .muted { font-size: var(--t-small); }
+  #prezzi .card--plan .btn { margin-top: var(--s-2); }
+  #prezzi .card--plan .checks { margin-top: var(--s-3); font-size: var(--t-small); gap: var(--s-2); }
+  #prezzi .plan__foot { margin-top: auto; padding-top: var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-small); color: var(--muted); }
+  #prezzi .pricing-note { font-size: var(--t-small); color: var(--muted); }
+  @media (min-width: 1024px) {
+    #sicurezza .rows > li { padding-block: 24px; }
+    #prezzi .card--plan { padding: var(--s-6); }
+    #prezzi .card--plan .checks { font-size: var(--t-body); gap: var(--s-3); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #prezzi .card--plan { grid-column: auto / span 6; }
+  }
+  @media (min-width: 1280px) {
+    #prezzi .split-col { gap: var(--s-7); }
+    #prezzi .card--plan { padding: var(--s-7) var(--s-6); gap: var(--s-5); }
+    #prezzi .card--plan .checks { gap: var(--s-4); }
+    #faq .faq > .faq__item { padding: 34px 0; }
+  }
+  /* Le domande possono superare uno schermo: la sezione cresce invece di finire sotto la chiusura. */
+  @media (min-width: 1024px) {
+    #faq { height: auto; min-height: 100svh; }
+    #faq > .wrap > .grid.fill { flex: 1 0 auto; min-height: auto; }
+  }
+  @media (max-width: 1023px) {
+    #faq > .wrap > .grid.fill,
+    #prezzi > .wrap > .grid.fill { flex: 1 0 auto; min-height: auto; }
+  }
+  .faq-meta { display: flex; align-items: center; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .faq-meta img { width: 32px; height: 32px; flex: none; border-radius: var(--r-sm); }
+  .faq-meta__text { display: grid; gap: 2px; font-size: var(--t-small); line-height: 1.35; }
+  .faq-meta__text strong { font-weight: 500; color: var(--ink); }
+  .faq-meta__text span { color: var(--muted); }
+  @media (max-width: 639px) {
+    #sicurezza .grid { row-gap: var(--s-4); }
+    #sicurezza .stack-5 > * + * { margin-top: var(--s-3); }
+    #sicurezza .rows > li { padding-block: 10px; }
+    #prezzi .grid { row-gap: var(--s-2); }
+    #prezzi .split-col { gap: var(--s-2); }
+    #prezzi .card--plan { padding: 12px 14px; gap: 6px; }
+    #prezzi .card--plan .price { margin-top: 2px; }
+    #prezzi .card--plan .btn { margin-top: 4px; }
+    #prezzi .card--plan .checks { margin-top: 4px; gap: 4px; }
+    #prezzi .plan__foot { display: none; }
+    #prezzi .pricing-shared { display: none; }
+    #faq .grid { row-gap: var(--s-3); }
+    #faq .split-col { gap: var(--s-3); }
+    #faq .faq-meta { padding-top: var(--s-3); }
+    #faq .faq > .faq__item { padding: 8px 0; gap: var(--s-1); }
+    footer#download > .wrap { row-gap: var(--s-5); }
+    footer#download .closing__cta { gap: var(--s-4); }
+    footer#download .closing__links { gap: var(--s-4); }
+    footer#download .closing__links > .grid { row-gap: var(--s-4); }
+    footer#download .footer__col h3 { margin-bottom: var(--s-2); }
+    footer#download .footer__legal { gap: var(--s-2) var(--s-5); padding-top: var(--s-4); }
+  }
+  .footer__legal-links { display: flex; align-items: center; gap: var(--s-5); }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero split, nav nav-centre, close close-type, footer footer-statement, rhythm dark-band, buttons solid, mark client-logo, ground sky
+     moments: letters-assemble on #sicurezza (re-dealt excluding iris-opens and line-carries-colour) -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="../assets/brand/Logo_GTM.IQ_esteso.png" alt="GTM.IQ" width="78" height="26"></a>
+    <nav class="nav__links" aria-label="Main navigation">
+      <div class="nav__item">
+        <a class="nav__link" href="#cockpit">Cockpit <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Analysis</p>
+              <a href="#cockpit">Opportunity Radar<span>Signals matched to your price list</span></a>
+              <a href="#funzioni">Site audits<span>16 rules with HTML evidence</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Delivery</p>
+              <a href="#funzioni">Ads report<span>Spend and sales side by side</span></a>
+              <a href="#sicurezza">Local storage<span>SQLite and DPAPI on Windows</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#funzioni">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#sicurezza">Security</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prezzi">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <!-- lingue:menu --><nav class="lang" aria-label="Language"><a href="../" hreflang="it" lang="it" aria-label="Italiano">IT</a><a href="../en/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a><a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav><!-- /lingue:menu -->
+      <a class="nav__link" href="#prezzi">License</a>
+      <a class="btn btn--primary" href="https://www.laboros.it/scarica-gtmiq.php">Download for Windows</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Windows 10 and 11 · MSIX x64 · 80.8 MiB</p>
+        <h1 id="hero-h">Windows cockpit for agencies</h1>
+        <p class="hero__lead">Check client websites, compare ad spend with sales and export white-label PDFs from your PC, with no server costs.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.laboros.it/scarica-gtmiq.php">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#prezzi">See GTM.IQ pricing</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="../assets/brand/hero-cockpit-1400-en.jpg" srcset="../assets/brand/hero-cockpit-700-en.jpg 680w, ../assets/brand/hero-cockpit-1400-en.jpg 1360w" sizes="(max-width: 1023px) calc(100vw - 48px), 48vw" width="680" height="740" alt="GTM.IQ home screen with Leadership, Guide me by goal, Analyze a company, Find new clients, Discover opportunities and Check results" fetchpriority="high" data-source="client" data-subject="Interfaccia desktop GTM.IQ">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Version 0.2.0.0</span><span>laboros.it</span></div>
+          <div class="ly-float__title">Local SQLite storage, no server</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="cockpit" aria-labelledby="cockpit-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="cockpit-h">Radar cockpit and technical dossiers.</h2>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <p class="muted">GTM.IQ turns website and campaign signals into dossiers matched to your price list. It keeps observed facts apart from the checks to agree with the client.</p>
+          <a class="link" href="#funzioni">Explore the cockpit tools</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Illustrative example: Radar audit list on the left and pre-sales dossier with technical evidence on the right" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="To review" data-work="In audit" data-done="Proposal">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">GTM.IQ <i>/</i> <b>Radar</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Radar<em>12</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>Prospects<em>8</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Queued<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Approved</span>
+                <span class="ui-win__label">Scopes</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>SEO</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Consent</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Client</span><span>Finding</span><span>Status</span><span>Score</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AF</span><span class="ui-win__who">Afasys</span><span class="ui-win__sub">ES without hreflang</span><span class="ui-win__st" data-st>To review</span><span class="ui-win__age">87/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">BN</span><span class="ui-win__who">Bottega Nord</span><span class="ui-win__sub">Ads without Consent v2</span><span class="ui-win__st" data-st>To review</span><span class="ui-win__age">82/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">OF</span><span class="ui-win__who">Officina Est</span><span class="ui-win__sub">Incomplete sales</span><span class="ui-win__st" data-st>To review</span><span class="ui-win__age">76/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">FR</span><span class="ui-win__who">Fornace Ripa</span><span class="ui-win__sub">Canonical on other host</span><span class="ui-win__st is-you" data-st>Check</span><span class="ui-win__age">71/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">CR</span><span class="ui-win__who">Cereal Export</span><span class="ui-win__sub">Pixel before consent</span><span class="ui-win__st is-done" data-st>Proposal</span><span class="ui-win__age">91/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">VR</span><span class="ui-win__who">Vini Colline</span><span class="ui-win__sub">Sitemap missing</span><span class="ui-win__st is-done" data-st>Proposal</span><span class="ui-win__age">64/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">PL</span><span class="ui-win__who">Plastica Srl</span><span class="ui-win__sub">GA4 without measurement ID</span><span class="ui-win__st is-done" data-st>Proposal</span><span class="ui-win__age">79/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">MD</span><span class="ui-win__who">Medica Est</span><span class="ui-win__sub">Contact page 404</span><span class="ui-win__st is-done" data-st>Proposal</span><span class="ui-win__age">84/100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">EL</span><span class="ui-win__who">Elettro Val</span><span class="ui-win__sub">Meta description</span><span class="ui-win__st is-done" data-st>Proposal</span><span class="ui-win__age">58/100</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">Pre-sales dossier · White-label PDF</div>
+              <div class="ui-doc__title">Technical check and price list match</div>
+              <div class="ui-doc__text">The public page links to the Spanish version but does not declare <mark class="ui-doc__mark is-on">rel="alternate" hreflang</mark> in the HTML head.</div>
+              <div class="ui-doc__text">The Google Ads loader is active without <mark class="ui-doc__mark" data-kind="Consent" data-msg="ad_user_data and ad_personalization are missing from the initial script." data-where="Rule CONSENT.GCM_V2.MISSING">Consent Mode v2</mark> parameters before any interaction with the banner.</div>
+              <div class="ui-doc__text">Matched service: Technical SEO audit and localization. Evidence coverage 65%, score 87/100, high priority.</div>
+              <div class="ui-doc__text">Stated limits: the check reads only public pages allowed by robots.txt. Internal metrics require Search Console access.</div>
+              <div class="ui-doc__text">Client export ready in Italian, English or Spanish, without the agency's internal notes.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Localization</span></div>
+              <div class="ui-doc__msg" data-doc-msg>ES version linked but not declared in hreflang.</div>
+              <div class="ui-doc__where" data-doc-where>Rule SEO.HREFLANG.UNDECLARED</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <p class="t-label muted example-note">Illustrative example: companies, scores and results are made up.</p>
+    </div>
+  </section>
+
+  <section class="section g2" id="funzioni" aria-labelledby="funzioni-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="funzioni-h">Tools in the Windows cockpit. <span class="muted">Audits, reports, PDFs and data sources.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Site audits with 16 verifiable rules</h3>
+            <p>Passive HTML rules, SSRF-safe browser, broken links and axe-core checks.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:36px;--ay-sm:12px" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">In-depth site audit</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>3 of 4</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">16 passive HTML and robots.txt rules</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Links and redirects, up to 30 destinations</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Tags before and after CMP consent</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">axe-core accessibility checks</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Ads report next to sales</h3>
+            <p>Compare clicks and purchases by market, currency and time zone without mixing sources.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:36px;--ay-sm:12px">
+                <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-opts='{"fill":true}' data-from="74" data-to="86" data-suffix="%">
+                  <div class="ui-stat__head">
+                    <div class="ui-stat__top">
+                      <span class="ui-stat__label">Example: days with spend and sales</span>
+                      <span class="ui-stat__range">14 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                    </div>
+                    <div class="ui-stat__line">
+                      <span class="ui-stat__num" data-stat-num>86%</span>
+                      <span class="ui-chip ui-chip--plain ui-stat__delta"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5v-7M3 5.5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>12 pt</span>
+                      <span class="ui-stat__sub">IT market · EUR</span>
+                    </div>
+                  </div>
+                  <div class="ui-stat__chart">
+                    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                      <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                      <g class="ui-stat__bars"><rect rx="3" x="0.00" y="54" width="21.14" height="66"/><rect rx="3" x="29.14" y="48" width="21.14" height="72"/><rect rx="3" x="58.29" y="50" width="21.14" height="70"/><rect rx="3" x="87.43" y="42" width="21.14" height="78"/><rect rx="3" x="116.57" y="44" width="21.14" height="76"/><rect rx="3" x="145.71" y="38" width="21.14" height="82"/><rect rx="3" x="174.86" y="40" width="21.14" height="80"/><rect rx="3" x="204.00" y="34" width="21.14" height="86"/><rect rx="3" x="233.14" y="36" width="21.14" height="84"/><rect rx="3" x="262.29" y="28" width="21.14" height="92"/><rect rx="3" x="291.43" y="30" width="21.14" height="90"/><rect rx="3" x="320.57" y="24" width="21.14" height="96"/><rect rx="3" x="349.71" y="26" width="21.14" height="94"/><rect rx="3" x="378.86" y="18" width="21.14" height="102"/></g>
+                    </svg>
+                    <div class="ui-stat__axis" aria-hidden="true"><span>Dec 8</span><span>Dec 15</span><span>Dec 22</span></div>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>White-label PDFs in 3 languages and SIEM log</h3>
+          <p>Set the name, colors and footer on your PDFs and export events as JSONL.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:44px;--ay-sm:12px">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">White-label PDF proposal<time>now</time></span><span class="ui-note__body">Exported in EN without notes</span></span><span class="ui-btn ui-btn--sm ui-note__btn">PDF</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">OK</span><span class="ui-note__text"><span class="ui-note__title">Ed25519 license valid<time>4m</time></span><span class="ui-note__body">Offline until 01/21/2027</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">SIEM log exported<time>12m</time></span><span class="ui-note__body">JSONL with secrets redacted</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>14 connectors and CSV import</h3>
+          <p>Google Ads, Meta, GA4, Search Console, Shopify, Stripe and more. The first time you connect, compare the totals with the provider's dashboard.</p>
+          <div class="panel">
+            <div class="dg" data-diagram data-dg-still>
+              <script type="application/json">
+              {
+                "layout": "fanin",
+                "size": "card",
+                "alt": "Google Ads, Meta Ads, Google Analytics and Shopify flow into GTM.IQ to produce local reports and PDFs.",
+                "sources": [
+                  { "label": "Google Ads", "icon": "google-ads", "sub": "Spend" },
+                  { "label": "Meta Ads", "icon": "meta", "sub": "Campaigns" },
+                  { "label": "GA4", "icon": "google-analytics", "sub": "Sessions" },
+                  { "label": "Shopify", "icon": "shopify", "sub": "Orders" }
+                ],
+                "target": { "label": "GTM.IQ", "icon": "ui:database" },
+                "then": { "label": "Reports & PDFs", "icon": "pdf", "meta": "local" }
+              }
+              </script>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="sicurezza" data-moment="letters-assemble" data-moment-opts='{"heading": "#sicurezza-h", "spread": 0.9}' aria-labelledby="sicurezza-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="sicurezza-h">Local security on Windows</h2>
+          <p class="t-lead">The SQLite database, evidence and credentials stay in %LOCALAPPDATA%\GTM.IQ. Credentials are encrypted with Windows DPAPI. To encrypt the database and evidence too, turn on BitLocker on the PC. The Ed25519 license works offline for up to 30 days and always leaves read-only access available.</p>
+          <div>
+            <a class="link" href="https://www.laboros.it/distribution/gtmiq/latest.json">Check the SHA-256 manifest</a>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <ul class="rows">
+            <li><span class="rows__name">Package<small>Self-contained executable with audit worker</small></span><span class="rows__value">MSIX x64 · 80.8 MiB</span></li>
+            <li><span class="rows__name">System<small>Uses built-in Microsoft Edge, no Python needed</small></span><span class="rows__value">Windows 10 and 11</span></li>
+            <li><span class="rows__name">License<small>Public key inside the package</small></span><span class="rows__value">Ed25519 · LaborOS</span></li>
+            <li><span class="rows__name">Secrets<small>OAuth tokens encrypted outside the DB</small></span><span class="rows__value">DPAPI · AES-256</span></li>
+            <li><span class="rows__name">Languages and updates<small>F1 guide, PDFs and HTTPS manifest</small></span><span class="rows__value">IT · EN · ES</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface pricing" id="prezzi" aria-labelledby="prezzi-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-4 split-col">
+          <div class="stack-4">
+            <h2 id="prezzi-h">GTM.IQ pricing</h2>
+            <p>One code activates up to 3&nbsp;Windows PCs. Payment and invoicing through Stripe, VAT included. The order page on laboros.it is in Italian.</p>
+          </div>
+          <div class="pricing-shared stack-4 split-col__end">
+            <p class="t-label muted">Included in both plans</p>
+            <ul class="checks">
+              <li>Unlimited site audits, Radar and Ads report</li>
+              <li>White-label PDFs in Italian, English and Spanish</li>
+              <li>Local SQLite storage and 30&nbsp;days of offline use</li>
+              <li>Viewing and export guaranteed after expiry</li>
+            </ul>
+            <div>
+              <a class="link" href="#faq">Questions about the license and 3&nbsp;PCs</a>
+            </div>
+          </div>
+        </div>
+
+        <article class="card card--plan span-4 start-5">
+          <div class="plan__head"><h3>GTM.IQ Monthly</h3></div>
+          <p class="pricing-note">Start without a yearly commitment</p>
+          <div class="price">
+            <span class="t-stat">€&nbsp;29</span>
+            <span class="muted">/ month · VAT included</span>
+          </div>
+          <a class="btn btn--secondary" href="https://www.laboros.it/gtmiq/abbonamento.php?piano=mensile">Get GTM.IQ monthly</a>
+          <ul class="checks">
+            <li>Up to 3&nbsp;Windows PCs per agency</li>
+            <li>Renews monthly, cancel anytime</li>
+            <li>Stripe portal for invoices and plan changes</li>
+          </ul>
+          <p class="plan__foot">Code delivered right away by email and on the confirmation page.</p>
+        </article>
+
+        <article class="card card--plan is-featured span-4 start-9">
+          <div class="plan__head"><h3>GTM.IQ Yearly</h3><span class="badge">Save €99</span></div>
+          <p class="pricing-note">For agencies working all year round</p>
+          <div class="price">
+            <span class="t-stat">€&nbsp;249</span>
+            <span class="muted">/ year · VAT included</span>
+          </div>
+          <a class="btn btn--primary" href="https://www.laboros.it/gtmiq/abbonamento.php?piano=annuale">Get GTM.IQ yearly</a>
+          <ul class="checks">
+            <li>Up to 3&nbsp;Windows PCs per agency</li>
+            <li>Works out at €20.75 per month with 1 yearly invoice</li>
+            <li>All 0.x updates included</li>
+          </ul>
+          <p class="plan__foot">Yearly invoice with VAT number and automatic renewal you can manage.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 split-col">
+          <div class="stack-4">
+            <h2 id="faq-h">GTM.IQ FAQ</h2>
+            <p class="muted">Windows requirements, download from laboros.it and license.</p>
+            <div>
+              <a class="link" href="mailto:info@gtmiq.net">Write to info@gtmiq.net</a>
+            </div>
+          </div>
+          <div class="faq-meta split-col__end">
+            <img src="../assets/brand/Logo_GTM.IQ.png" alt="GTM.IQ icon" width="32" height="32" loading="lazy">
+            <div class="faq-meta__text">
+              <strong>GTM.IQ 0.2.0.0 · MSIX x64</strong>
+              <span>Signed Windows package on laboros.it</span>
+            </div>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="faq">
+            <div class="faq__item">
+              <h3>Which Windows PCs does GTM.IQ run on?</h3>
+              <p>64-bit Windows 10 or 11 only. It runs locally on the agency's PC. There is no macOS or Linux version.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Where do I download GTM.IQ for Windows?</h3>
+              <p>Directly from laboros.it, along with the latest.json file that lists the version and a verifiable SHA-256 hash.</p>
+            </div>
+            <div class="faq__item">
+              <h3>How do I activate the Windows license?</h3>
+              <p>Buy through Stripe, receive the code for 3&nbsp;PCs and paste it into Branding &amp; Governance. It works offline for 30&nbsp;days. After it expires, the app stays available in read-only mode.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Do the 3&nbsp;PCs share the same data?</h3>
+              <p>No. Each PC has its own local storage. Clients and projects do not sync from one PC to another.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Do the numbers match the ad platform dashboards?</h3>
+              <p>The report shows source, period and currency. The first time you connect, compare the totals with the provider's dashboard before using them with a client.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Is it right for a large agency?</h3>
+              <p>The Windows version is designed for small agencies and consultants. A larger group can start with a pilot on a few clients. Write to <a href="mailto:info@gtmiq.net?subject=GTM.IQ%20pilot">info@gtmiq.net</a>.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Does the cockpit need a server?</h3>
+              <p>No. SQLite, audits and PDFs run on your PC. The app only reads from ad platforms: it never publishes ads, and there are no server costs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="download" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Install GTM.IQ on Windows</h2>
+        <p>MSIX x64 package on laboros.it · Interface and PDFs in IT, EN and ES.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://www.laboros.it/scarica-gtmiq.php">Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="../assets/brand/Logo_GTM.IQ_esteso.png" alt="GTM.IQ" width="78" height="26" loading="lazy"></a>
+          <p class="footer__lede">Windows cockpit for marketing agencies.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Cockpit</h3>
+          <ul>
+            <li><a href="#cockpit">Opportunity Radar</a></li>
+            <li><a href="#cockpit">Pre-sales dossiers</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="#funzioni">Site audits</a></li>
+            <li><a href="#funzioni">Ads report</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Security</h3>
+          <ul>
+            <li><a href="#sicurezza">Local storage</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Download</h3>
+          <ul>
+            <li><a href="https://www.laboros.it/scarica-gtmiq.php">Download MSIX</a></li>
+            <li><a href="#prezzi">Pricing and license</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 DevSoftIQ</span>
+        <!-- lingue:menu --><nav class="lang" aria-label="Language"><a href="../" hreflang="it" lang="it" aria-label="Italiano">IT</a><a href="../en/" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a><a href="../es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav><!-- /lingue:menu -->
+        <div class="footer__legal-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+        <span class="credits">Product names and trademarks mentioned belong to their respective owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
+<script type="module" src="../assets/diagrams/mount.js"></script>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link[href^="#"]')];
+  const pairs = links.map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(([, s]) => s);
+  const mark = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let active = null;
+    for (const [a, s] of pairs) if (s.offsetTop <= y) active = a;
+    for (const [a] of pairs) {
+      if (a === active) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script>
+</body>
+</html>

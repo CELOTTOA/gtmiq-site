@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GTM.IQ: cockpit Windows per agenzie marketing</title>
-<meta name="description" content="Controlla i siti dei clienti, riconcilia spesa ADV e vendite reali ed esporta PDF white-label in locale su Windows senza costi server.">
+<meta name="description" content="Controlla i siti dei clienti, confronta spesa ADV e vendite ed esporta PDF white-label in locale su Windows senza costi server.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTM.IQ: cockpit Windows per agenzie marketing">
 <meta property="og:description" content="Audit siti con prove, Radar opportunità, Report ADV e PDF white-label in un pacchetto Windows MSIX.">
@@ -13,6 +13,14 @@
 <link rel="icon" href="assets/brand/Logo_GTM.IQ.png" type="image/png">
 <meta name="theme-color" content="#f5f8ff">
 <link rel="canonical" href="https://gtmiq.net/">
+<!-- lingue:head -->
+<link rel="alternate" hreflang="it" href="https://gtmiq.net/">
+<link rel="alternate" hreflang="en" href="https://gtmiq.net/en/">
+<link rel="alternate" hreflang="es" href="https://gtmiq.net/es/">
+<link rel="alternate" hreflang="x-default" href="https://gtmiq.net/en/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://gtmiq.net/">
+<!-- /lingue:head -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d5b9904d-fb03-4738-8afd-e885b071334b"></script>
@@ -25,6 +33,7 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/lang.css">
 <style>
 :root {
   --p-bg: #f5f8ff; --p-surface: #e9f0fb; --p-ink: #051a3b; --p-muted: #405472;
@@ -53,6 +62,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <style>
+  .example-note { margin-block-start: 16px; }
   .nav__logo img { height: 26px; width: auto; display: block; }
   @media (max-width: 639px) { .nav__logo img { height: 22px; } }
   @media (max-width: 359px) {
@@ -129,6 +139,11 @@
     #prezzi .card--plan .checks { gap: var(--s-4); }
     #faq .faq > .faq__item { padding: 34px 0; }
   }
+  /* Le domande possono superare uno schermo: la sezione cresce invece di finire sotto la chiusura. */
+  @media (min-width: 1024px) {
+    #faq { height: auto; min-height: 100svh; }
+    #faq > .wrap > .grid.fill { flex: 1 0 auto; min-height: auto; }
+  }
   @media (max-width: 1023px) {
     #faq > .wrap > .grid.fill,
     #prezzi > .wrap > .grid.fill { flex: 1 0 auto; min-height: auto; }
@@ -185,7 +200,7 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Consegna</p>
-              <a href="#funzioni">Report ADV<span>Spesa e vendite riconciliate</span></a>
+              <a href="#funzioni">Report ADV<span>Spesa e vendite a confronto</span></a>
               <a href="#sicurezza">Archivio locale<span>SQLite e DPAPI su Windows</span></a>
             </div>
           </div>
@@ -197,6 +212,7 @@
       <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
     </nav>
     <div class="nav__actions">
+      <!-- lingue:menu --><nav class="lang" aria-label="Lingua"><a href="./" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav><!-- /lingue:menu -->
       <a class="nav__link" href="#prezzi">Licenza</a>
       <a class="btn btn--primary" href="https://www.laboros.it/scarica-gtmiq.php">Scarica per Windows</a>
     </div>
@@ -212,7 +228,7 @@
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Windows 10 e 11 · MSIX x64 · 80,8 MiB</p>
         <h1 id="hero-h">Cockpit Windows per agenzie</h1>
-        <p class="hero__lead">Controlla i siti dei clienti, riconcilia spesa ADV e vendite reali ed esporta PDF white-label dal tuo PC senza costi server.</p>
+        <p class="hero__lead">Controlla i siti dei clienti, confronta spesa ADV e vendite ed esporta PDF white-label dal tuo PC senza costi server.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://www.laboros.it/scarica-gtmiq.php">Scarica per Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#prezzi">Vedi prezzi GTM.IQ</a>
@@ -239,7 +255,7 @@
           <a class="link" href="#funzioni">Esamina gli strumenti del cockpit</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="Finestra GTM.IQ con elenco audit Radar a sinistra e dossier pre-sales con prove tecniche a destra" data-ui-pause-host>
+      <div class="ui app fill" role="img" aria-label="Esempio illustrativo: elenco audit Radar a sinistra e dossier pre-sales con prove tecniche a destra" data-ui-pause-host>
         <div class="app__pane app__pane--list">
           <div class="ui ui-panel ui-win" data-ui="window" data-open="Da valutare" data-work="In audit" data-done="Proposta">
             <div class="ui-win__bar">
@@ -294,6 +310,7 @@
           </div>
         </div>
       </div>
+      <p class="t-label muted example-note">Esempio illustrativo: aziende, punteggi ed esiti sono di esempio.</p>
     </div>
   </section>
 
@@ -318,7 +335,7 @@
                   <div class="ui-checks__bar"><i data-checks-bar style="--k:0.75"></i></div>
                   <ul class="ui-checks__list">
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">16 regole passive HTML e robots.txt</span></li>
-                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Link e redirect fino a 10 pagine</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Link e redirect fino a 30 destinazioni</span></li>
                     <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Tag prima e dopo consenso CMP</span></li>
                     <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Verifiche accessibilità axe-core</span></li>
                   </ul>
@@ -328,14 +345,14 @@
           </article>
 
           <article class="card card--row card--open span-6 m-nolift">
-            <h3>Report ADV e vendite su 14 giorni</h3>
+            <h3>Report ADV e vendite a confronto</h3>
             <p>Confronta clic e acquisti per mercato, valuta e fuso senza mischiare sorgenti.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:36px;--ay-sm:12px">
                 <div class="ui ui-panel ui-stat" data-ui="stat" data-ui-opts='{"fill":true}' data-from="74" data-to="86" data-suffix="%">
                   <div class="ui-stat__head">
                     <div class="ui-stat__top">
-                      <span class="ui-stat__label">Giorni con vendite riconciliate</span>
+                      <span class="ui-stat__label">Esempio: giorni con spesa e vendite</span>
                       <span class="ui-stat__range">14 giorni<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
                     </div>
                     <div class="ui-stat__line">
@@ -361,7 +378,7 @@
 
       <div class="grid">
         <article class="card card--row card--open span-6 m-nolift">
-          <h3>PDF white-label e log SIEM in 3 lingue</h3>
+          <h3>PDF white-label in 3 lingue e log SIEM</h3>
           <p>Personalizza nome, colori e piè di pagina sui PDF ed esporta eventi in JSONL.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:44px;--ay-sm:12px">
@@ -377,8 +394,8 @@
         </article>
 
         <article class="card card--row card--open span-6 m-nolift">
-          <h3>Collega 14 sorgenti dati in locale</h3>
-          <p>Google Ads, Meta, GA4, Search Console, Shopify, Stripe, Power BI e CSV.</p>
+          <h3>14 connettori e import da CSV</h3>
+          <p>Google Ads, Meta, GA4, Search Console, Shopify, Stripe e altri. Al primo collegamento confronta i totali con il pannello del fornitore.</p>
           <div class="panel">
             <div class="dg" data-diagram data-dg-still>
               <script type="application/json">
@@ -408,7 +425,7 @@
       <div class="grid">
         <div class="span-5 stack-5">
           <h2 id="sicurezza-h">Sicurezza locale su Windows</h2>
-          <p class="t-lead">Archivio SQLite, evidenze e credenziali restano in %LOCALAPPDATA%\GTM.IQ, cifrati con Windows DPAPI. La licenza Ed25519 lavora offline fino a 30 giorni e lascia sempre attiva la sola lettura.</p>
+          <p class="t-lead">Archivio SQLite, evidenze e credenziali restano in %LOCALAPPDATA%\GTM.IQ. Le credenziali sono cifrate con Windows DPAPI; per cifrare anche archivio ed evidenze attiva BitLocker sul PC. La licenza Ed25519 lavora offline fino a 30 giorni e lascia sempre attiva la sola lettura.</p>
           <div>
             <a class="link" href="https://www.laboros.it/distribution/gtmiq/latest.json">Verifica manifest SHA-256</a>
           </div>
@@ -517,6 +534,18 @@
               <p>Acquisti su Stripe, ricevi il codice per 3&nbsp;PC e lo incolli in Branding e Governance. Offline 30&nbsp;giorni; scaduta resta in sola lettura.</p>
             </div>
             <div class="faq__item">
+              <h3>I 3&nbsp;PC condividono lo stesso archivio?</h3>
+              <p>No. Ogni PC ha il proprio archivio locale: clienti e progetti non si sincronizzano da un PC all'altro.</p>
+            </div>
+            <div class="faq__item">
+              <h3>I numeri coincidono con i pannelli pubblicitari?</h3>
+              <p>Il report indica fonte, periodo e valuta. Al primo collegamento confronta i totali con il pannello del fornitore, prima di usarli con il cliente.</p>
+            </div>
+            <div class="faq__item">
+              <h3>Va bene per una grande agenzia?</h3>
+              <p>La versione Windows è pensata per piccole agenzie e consulenti. Un gruppo più grande può iniziare con un pilota su pochi clienti: scrivi a <a href="mailto:info@gtmiq.net?subject=Pilota%20GTM.IQ">info@gtmiq.net</a>.</p>
+            </div>
+            <div class="faq__item">
               <h3>Il cockpit richiede un server?</h3>
               <p>No. SQLite, audit e PDF girano sul tuo PC in sola lettura, senza costi server né pubblicazione annunci.</p>
             </div>
@@ -573,6 +602,7 @@
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 DevSoftIQ</span>
+        <!-- lingue:menu --><nav class="lang" aria-label="Lingua"><a href="./" hreflang="it" lang="it" aria-label="Italiano" aria-current="true">IT</a><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a><a href="es/" hreflang="es" lang="es" aria-label="Español">ES</a></nav><!-- /lingue:menu -->
         <div class="footer__legal-links"><a href="privacy.html">Privacy</a><a href="terms.html">Termini</a></div>
         <span class="credits">I nomi e i marchi dei prodotti citati appartengono ai rispettivi proprietari.</span>
       </div>
