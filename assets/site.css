@@ -295,3 +295,20 @@ a { color: inherit; text-underline-offset: 0.2em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Consenso facoltativo per chi arriva da X. */
+#x-banner:not([hidden]) {
+  position: fixed; z-index: 8; bottom: 1rem; left: 50%; transform: translateX(-50%);
+  width: min(58rem, 100% - 1.5rem); max-height: 65vh; overflow: auto;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; gap: .75rem 1.5rem; border: 1px solid var(--line); border-radius: 1rem;
+  background: var(--paper); color: var(--ink); box-shadow: 0 4px 24px #051a3b26;
+  font-size: .9375rem; line-height: 1.4;
+}
+#x-banner > div:first-child { flex: 1 1 30rem; }
+#x-banner p { margin-top: .25rem; }
+.x-actions { display: flex; gap: .5rem; flex: 1 1 13rem; }
+.x-actions button, #x-options button {
+  flex: 1; background: var(--paper); color: var(--ink); font-family: inherit; cursor: pointer;
+}
+.x-actions button:hover, #x-options button:hover { background: var(--ink); color: var(--paper); }

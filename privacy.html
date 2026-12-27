@@ -12,6 +12,17 @@
 <link rel="alternate" hreflang="en" href="https://gtmiq.net/en/privacy.html">
 <link rel="alternate" hreflang="es" href="https://gtmiq.net/es/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://gtmiq.net/en/privacy.html">
+<template id="x-pixel">
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rof6l');
+</script>
+<!-- End X conversion tracking base code -->
+</template>
+<script defer src="assets/x-consent.js"></script>
 <!-- /lingue:head -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d5b9904d-fb03-4738-8afd-e885b071334b"></script>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +42,18 @@
 
 <main id="top" class="legal">
   <h1>Privacy</h1>
-  <p>Il sito gtmiq.net è una pagina statica ospitata su GitHub Pages: non utilizza cookie di profilazione o pixel pubblicitari. Raccoglie esclusivamente statistiche aggregate sulle visite e sui clic per scaricare il programma o scegliere un abbonamento tramite Umami Cloud senza cookie né tracciamento cross-site.</p>
+  <p>gtmiq.net è ospitato su GitHub Pages. Umami Cloud raccoglie statistiche aggregate sulle visite e sui clic per scaricare il programma o scegliere un abbonamento, senza cookie né tracciamento tra siti.</p>
+  <h2 id="x-privacy">Misurazione degli annunci su X</h2>
+  <p>Solo se accetti, carichiamo il pixel di X per capire quali visite provengono dai nostri annunci. X può ricevere l’indirizzo della pagina, l’indirizzo IP, i dati del browser e gli identificativi dei clic, e usare cookie. Puoi usare il sito anche se rifiuti. <a href="https://x.com/privacy" rel="noreferrer">Informativa di X</a></p>
+  <p>Se il link contiene un ID del clic X, dopo il consenso lo conserviamo nella scheda per la sessione e lo passiamo a LaborOS quando scegli un piano. Puoi disattivare la misurazione anche prima di proseguire su Stripe. LaborOS invia a X l’ID del clic all’avvio del pagamento e, se acquisti, insieme all’importo e alla valuta. L’associazione cifrata con l’ordine scade dopo sette giorni e viene rimossa dopo la conferma di X o alla successiva pulizia. Non inviamo a X email, telefono o dati della carta.</p>
+  <p>Se possibile, salviamo la scelta nel browser per 180 giorni. Puoi cambiarla in qualsiasi momento dalla pagina Privacy. Il rifiuto blocca le richieste successive a X.</p>
+  <p role="status"><strong id="x-off">Misurazione disattivata.</strong><strong id="x-on" hidden>Misurazione attivata.</strong></p>
+  <div id="x-options" hidden>
+    <p>
+      <button type="button" class="btn btn--line btn--small" id="x-accept">Accetto</button>
+      <button type="button" class="btn btn--line btn--small" id="x-decline">Rifiuto</button>
+    </p>
+  </div>
   <h2>Dati dell'applicazione desktop GTM.IQ</h2>
   <p>L'applicazione Windows salva clienti, progetti, report, evidenze ed esportazioni esclusivamente in locale sul PC dell'utente (%LOCALAPPDATA%\GTM.IQ). I segreti di accesso sono cifrati tramite Windows DPAPI.</p>
   <h2>Licenza e aggiornamenti</h2>

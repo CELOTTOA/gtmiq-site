@@ -12,6 +12,17 @@
 <link rel="alternate" hreflang="en" href="https://gtmiq.net/en/privacy.html">
 <link rel="alternate" hreflang="es" href="https://gtmiq.net/es/privacy.html">
 <link rel="alternate" hreflang="x-default" href="https://gtmiq.net/en/privacy.html">
+<template id="x-pixel">
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','rof6l');
+</script>
+<!-- End X conversion tracking base code -->
+</template>
+<script defer src="../assets/x-consent.js"></script>
 <!-- /lingue:head -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="d5b9904d-fb03-4738-8afd-e885b071334b"></script>
 <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +42,18 @@
 
 <main id="top" class="legal">
   <h1>Privacy</h1>
-  <p>The gtmiq.net website is a static page hosted on GitHub Pages. It does not use profiling cookies or advertising pixels. It only collects aggregate statistics on visits and clicks to download the app or select a subscription through Umami Cloud, without cookies or cross-site tracking.</p>
+  <p>GitHub Pages hosts gtmiq.net. Umami Cloud collects aggregate statistics on visits and clicks to download the app or choose a plan, without cookies or cross-site tracking.</p>
+  <h2 id="x-privacy">X ad measurement</h2>
+  <p>Only if you accept, we load the X pixel to measure visits from our ads. X may receive the page URL, IP address, browser details and click identifiers, and use cookies. You can use this site even if you decline. <a href="https://x.com/privacy" rel="noreferrer">X privacy policy</a></p>
+  <p>After you accept, we keep the X click ID from the link in this tab for the session and pass it to LaborOS when you choose a plan. You can also opt out before continuing to Stripe. LaborOS sends X the click ID at checkout and, if you buy, with the amount and currency. The encrypted link to your order expires after seven days and is removed after X confirms the purchase event or at the next cleanup. We do not send X your email, phone number or card details.</p>
+  <p>When possible, we save your choice in this browser for 180 days. You can change it at any time on the Privacy page. Declining stops future requests to X.</p>
+  <p role="status"><strong id="x-off">Measurement is off.</strong><strong id="x-on" hidden>Measurement is on.</strong></p>
+  <div id="x-options" hidden>
+    <p>
+      <button type="button" class="btn btn--line btn--small" id="x-accept">Accept</button>
+      <button type="button" class="btn btn--line btn--small" id="x-decline">Decline</button>
+    </p>
+  </div>
   <h2>Data in the GTM.IQ desktop app</h2>
   <p>The Windows app saves clients, projects, reports, evidence and exports only locally on the user's PC (%LOCALAPPDATA%\GTM.IQ). Access secrets are encrypted with Windows DPAPI.</p>
   <h2>License and updates</h2>
