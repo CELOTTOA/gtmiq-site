@@ -23,7 +23,7 @@
     }
     for (const link of document.querySelectorAll('a[href^="https://www.laboros.it/gtmiq/abbonamento.php?"]')) {
       // Il frammento non viene trasmesso nella GET né nei log del server.
-      link.hash = allowed && valid(click) ? "gtmiq-x=" + click : "";
+      link.hash = !allowed ? "" : valid(click) ? "gtmiq-x=" + click : "gtmiq-consent=1";
     }
   }
 
@@ -45,6 +45,51 @@
     const script = document.createElement("script");
     script.textContent = template.content.querySelector("script").textContent;
     template.replaceWith(script);
+  }
+
+  // Il documento isolato non conosce sessione Stripe, dati di contatto o codice di licenza.
+  function receiveConversion() {
+    const source = "https://www.laboros.it";
+    if (window.parent === window) return;
+    function receive(event) {
+      if (event.origin !== source || event.source !== window.parent || active) return;
+      const data = event.data;
+      if (!data || !/^[a-f0-9]{64}$/.test(data.conversion_id)) return;
+      const conversion_id = data.conversion_id;
+      const checkout = data.event === "checkout";
+      if (!checkout && !(data.event === "purchase" && ["EUR", "USD"].includes(data.currency)
+        && Number.isSafeInteger(data.cents) && data.cents > 0
+        && ["gtmiq_month", "gtmiq_year"].includes(data.plan))) return;
+      window.removeEventListener("message", receive);
+      enable();
+      if (checkout) {
+        twq('event', 'tw-rof6l-rok1n', { conversion_id });
+      } else {
+        const value = data.cents / 100;
+        twq('event', 'tw-rof6l-rok1l', {
+          value, currency: data.currency, conversion_id,
+          contents: [{
+            content_type: "product",
+            content_id: data.plan,
+            content_name: data.plan === "gtmiq_month" ? "GTM.IQ Monthly" : "GTM.IQ Yearly",
+            content_price: value,
+            num_items: 1
+          }]
+        });
+      }
+      // Lascia al pixel asincrono il tempo di svuotare la coda prima del redirect.
+      if (checkout) {
+        const loaded = () => window.parent.postMessage("gtmiq-x-processed", source);
+        if (typeof twq.exe === "function") loaded();
+        else document.querySelector('script[src$="/uwt.js"]')?.addEventListener("load", loaded, { once: true });
+      }
+    }
+    window.addEventListener("message", receive);
+  }
+
+  if (document.documentElement.hasAttribute("data-x-events")) {
+    receiveConversion();
+    return;
   }
 
   function choose(allowed) {
