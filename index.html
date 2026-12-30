@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GTM.IQ: cockpit Windows per agenzie marketing</title>
-<meta name="description" content="Controlla i siti dei clienti, confronta spesa ADV e vendite ed esporta PDF white-label in locale su Windows senza costi server.">
+<meta name="description" content="Scopri cosa può leggere un assistente AI sui siti dei clienti. Con GTM.IQ per Windows confronti spesa pubblicitaria e vendite e crei PDF con il tuo marchio.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTM.IQ: cockpit Windows per agenzie marketing">
-<meta property="og:description" content="Audit siti con prove, Radar opportunità, Report ADV e PDF white-label in un pacchetto Windows MSIX.">
+<meta property="og:description" content="Con AI Agent Readiness verifica quali risposte si trovano sul sito del cliente e mostra cosa cambia dopo una correzione.">
 <meta property="og:image" content="https://gtmiq.net/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/brand/Logo_GTM.IQ.png" type="image/png">
@@ -42,6 +42,7 @@ twq('config','rof6l');
   <div class="wrap top__bar">
     <a class="top__logo" href="#top"><img src="assets/brand/logo.webp" alt="GTM.IQ" width="123" height="32"></a>
     <nav class="top__links" aria-label="Navigazione principale">
+      <a href="#ai-agent-readiness">Siti e AI</a>
       <a href="#percorso">Come funziona</a>
       <a href="#numeri">Spesa e vendite</a>
       <a href="#limiti">I tuoi dati</a>
@@ -55,6 +56,7 @@ twq('config','rof6l');
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="Navigazione principale">
+        <a href="#ai-agent-readiness">Siti e AI</a>
         <a href="#percorso">Come funziona</a>
         <a href="#numeri">Spesa e vendite</a>
         <a href="#limiti">I tuoi dati</a>
@@ -72,7 +74,7 @@ twq('config','rof6l');
       <div class="hero__text">
         <p class="hero__who">Cockpit Windows per agenzie di marketing</p>
         <h1 id="hero-h">Arriva in riunione con le <mark class="ink" data-ink>prove</mark>.</h1>
-        <p class="hero__lead">GTM.IQ controlla il sito di un'azienda, mette a confronto spesa pubblicitaria e vendite e prepara un PDF con il marchio della tua agenzia.</p>
+        <p class="hero__lead">GTM.IQ verifica <a href="#ai-agent-readiness">cosa può leggere un assistente AI</a> sul sito del cliente, confronta spesa pubblicitaria e vendite e prepara PDF con il tuo marchio.</p>
         <div class="row">
           <a class="btn btn--ink" data-umami-event="windows_download_click" href="https://www.laboros.it/scarica-gtmiq.php">Scarica per Windows</a>
           <a class="btn btn--line" href="#prezzi">Vedi i prezzi</a>
@@ -94,6 +96,35 @@ twq('config','rof6l');
             <p class="sheet__v">SEO tecnica e localizzazione</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="air" id="ai-agent-readiness" aria-labelledby="air-h">
+    <div class="wrap air__in">
+      <div>
+        <p class="air__name" lang="en">AI Agent Readiness</p>
+        <h2 id="air-h">Cosa trova un assistente AI?</h2>
+        <p class="air__lead">Scegli le domande su offerta, prezzi e contatti. GTM.IQ cerca le risposte nell’HTML iniziale delle pagine pubbliche, indica le fonti e segnala cosa resta da verificare.</p>
+        <p class="air__lead">Dopo una modifica, ripeti il controllo sulle stesse pagine e mostra al cliente cosa è cambiato.</p>
+        <p class="note">Le domande sono disponibili in italiano e spagnolo. Il punteggio non prevede se un assistente citerà il sito.</p>
+      </div>
+      <div class="air__example">
+        <p class="note">Esempio simulato · Sito di Aurora</p>
+        <h3>Quanto costa il piano Base?</h3>
+        <p>Il prezzo di 12&nbsp;€ al mese compare solo dopo l’avvio di JavaScript. L’agenzia lo inserisce nell’HTML iniziale della pagina delle tariffe e ripete il controllo.</p>
+        <table>
+          <caption>Confronto sulle stesse quattro pagine</caption>
+          <thead>
+            <tr><th scope="col">Controllo</th><th scope="col">Prima</th><th scope="col">Dopo</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Risposte nell’HTML</th><td>2/4</td><td><mark class="ink" data-ink>3/4</mark></td></tr>
+            <tr><th scope="row">Punteggio su 100</th><td>83,75</td><td>95,00</td></tr>
+            <tr><th scope="row">Copertura dei controlli</th><td>100%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Restano da verificare le lingue disponibili per il prodotto.</p>
       </div>
     </div>
   </section>
@@ -186,7 +217,7 @@ twq('config','rof6l');
         <div><dt>Sistema</dt><dd>Windows 10 e 11 a 64 bit</dd></div>
         <div><dt>Archivio</dt><dd>SQLite locale. Per cifrarlo attiva BitLocker</dd></div>
         <div><dt>Senza rete</dt><dd>Fino a 30&nbsp;giorni</dd></div>
-        <div><dt>Pacchetto</dt><dd>MSIX x64, 80,8 MiB. <a href="https://www.laboros.it/distribution/gtmiq/latest.json">Verifica l'impronta SHA-256</a></dd></div>
+        <div><dt>Pacchetto</dt><dd>MSIX x64, 81,1 MiB. <a href="https://www.laboros.it/distribution/gtmiq/latest.json">Verifica l'impronta SHA-256</a></dd></div>
       </dl>
     </div>
   </section>
@@ -230,6 +261,10 @@ twq('config','rof6l');
         <details open>
           <summary>Va bene per una grande agenzia?</summary>
           <p>La versione Windows è pensata per piccole agenzie e consulenti. Un gruppo più grande può iniziare con un pilota su pochi clienti: scrivi a <a href="mailto:info@gtmiq.net?subject=Pilota%20GTM.IQ">info@gtmiq.net</a>.</p>
+        </details>
+        <details>
+          <summary>GTM.IQ prevede se un assistente AI citerà il sito?</summary>
+          <p>No. Il punteggio di AI Agent Readiness riguarda solo l’HTML delle pagine esaminate. Il controllo parte su richiesta e usa regole locali per le domande in italiano e spagnolo. GTM.IQ non invia le pagine a un modello AI.</p>
         </details>
         <details>
           <summary>I 3&nbsp;PC condividono lo stesso archivio?</summary>

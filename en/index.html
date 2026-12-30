@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GTM.IQ: Windows cockpit for marketing agencies</title>
-<meta name="description" content="Check client websites, compare ad spend with sales and export white-label PDFs locally on Windows, with no server costs.">
+<meta name="description" content="See what an AI assistant can read on your clients’ websites. Compare ad spend with sales and create branded PDFs with GTM.IQ for Windows.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GTM.IQ: Windows cockpit for marketing agencies">
-<meta property="og:description" content="Evidence-based site audits, Opportunity Radar, Ads report and white-label PDFs in one Windows MSIX package.">
+<meta property="og:description" content="Use AI Agent Readiness to see which questions your client’s website answers and show what changes after a fix.">
 <meta property="og:image" content="https://gtmiq.net/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/brand/Logo_GTM.IQ.png" type="image/png">
@@ -42,6 +42,7 @@ twq('config','rof6l');
   <div class="wrap top__bar">
     <a class="top__logo" href="#top"><img src="../assets/brand/logo.webp" alt="GTM.IQ" width="123" height="32"></a>
     <nav class="top__links" aria-label="Main navigation">
+      <a href="#ai-agent-readiness">Sites and AI</a>
       <a href="#percorso">How it works</a>
       <a href="#numeri">Spend and sales</a>
       <a href="#limiti">Your data</a>
@@ -55,6 +56,7 @@ twq('config','rof6l');
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="Main navigation">
+        <a href="#ai-agent-readiness">Sites and AI</a>
         <a href="#percorso">How it works</a>
         <a href="#numeri">Spend and sales</a>
         <a href="#limiti">Your data</a>
@@ -72,7 +74,7 @@ twq('config','rof6l');
       <div class="hero__text">
         <p class="hero__who">Windows cockpit for marketing agencies</p>
         <h1 id="hero-h">Walk into the meeting with <mark class="ink" data-ink>proof</mark>.</h1>
-        <p class="hero__lead">GTM.IQ checks a company's website, puts ad spend next to sales and prepares a PDF with your agency's branding.</p>
+        <p class="hero__lead">GTM.IQ checks <a href="#ai-agent-readiness">what an AI assistant can read</a> on your client’s website, compares ad spend with sales and creates PDFs with your branding.</p>
         <div class="row">
           <a class="btn btn--ink" data-umami-event="windows_download_click" href="https://www.laboros.it/scarica-gtmiq.php">Download for Windows</a>
           <a class="btn btn--line" href="#prezzi">See pricing</a>
@@ -94,6 +96,35 @@ twq('config','rof6l');
             <p class="sheet__v">Technical SEO and localization</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="air" id="ai-agent-readiness" aria-labelledby="air-h">
+    <div class="wrap air__in">
+      <div>
+        <p class="air__name" lang="en">AI Agent Readiness</p>
+        <h2 id="air-h">What can an AI assistant find?</h2>
+        <p class="air__lead">Choose questions about products, pricing and contact details. GTM.IQ looks for answers in the initial HTML of public pages, shows the sources and flags what still needs checking.</p>
+        <p class="air__lead">After an update, check the same pages again to show your client what changed.</p>
+        <p class="note">Questions are available in Italian and Spanish. The score does not predict whether an assistant will cite the site.</p>
+      </div>
+      <div class="air__example">
+        <p class="note">Simulated example · Aurora’s website</p>
+        <h3>How much does the Basic plan cost?</h3>
+        <p>The €12 monthly price only appears after JavaScript runs. The agency adds the price to the initial HTML of the pricing page and runs the check again.</p>
+        <table>
+          <caption>Comparison across the same four pages</caption>
+          <thead>
+            <tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Answers in HTML</th><td>2/4</td><td><mark class="ink" data-ink>3/4</mark></td></tr>
+            <tr><th scope="row">Score out of 100</th><td>83.75</td><td>95.00</td></tr>
+            <tr><th scope="row">Check coverage</th><td>100%</td><td>100%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The languages the product supports still need to be verified.</p>
       </div>
     </div>
   </section>
@@ -186,7 +217,7 @@ twq('config','rof6l');
         <div><dt>System</dt><dd>64-bit Windows 10 and 11</dd></div>
         <div><dt>Archive</dt><dd>Local SQLite. Turn on BitLocker to encrypt it</dd></div>
         <div><dt>Offline</dt><dd>Up to 30 days</dd></div>
-        <div><dt>Package</dt><dd>MSIX x64, 80.8 MiB. <a href="https://www.laboros.it/distribution/gtmiq/latest.json">Check the SHA-256 fingerprint</a></dd></div>
+        <div><dt>Package</dt><dd>MSIX x64, 81.1 MiB. <a href="https://www.laboros.it/distribution/gtmiq/latest.json">Check the SHA-256 fingerprint</a></dd></div>
       </dl>
     </div>
   </section>
@@ -230,6 +261,10 @@ twq('config','rof6l');
         <details open>
           <summary>Is it right for a large agency?</summary>
           <p>The Windows version is designed for small agencies and consultants. A larger group can start with a pilot on a few clients. Write to <a href="mailto:info@gtmiq.net?subject=GTM.IQ%20pilot">info@gtmiq.net</a>.</p>
+        </details>
+        <details>
+          <summary>Can GTM.IQ predict whether an AI assistant will cite the site?</summary>
+          <p>No. The AI Agent Readiness score covers only the HTML of the pages checked. The check runs on demand and uses local rules for questions in Italian and Spanish. GTM.IQ does not send pages to an AI model.</p>
         </details>
         <details>
           <summary>Do the 3&nbsp;PCs share the same data?</summary>
